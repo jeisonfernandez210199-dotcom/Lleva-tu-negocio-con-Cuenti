@@ -1,0 +1,118 @@
+/* 🔥 CONTENEDOR CON IMAGEN *//* 🔥 TRUCO CLAVE (NO TAPAR LA IMAGEN) */
+.overlay {
+  position: absolute;
+  inset: 0;
+
+  /* 🔥 OSCURO PERO TRANSPARENTE */
+  background: rgba(0, 0, 0, 0.35);
+
+  z-index: 1;
+}
+
+/* ✅ CONTENIDO ENCIMA */
+.login-content {
+  position: relative;
+  z-index: 2;
+  text-align: center;
+  margin-top: 200px;
+}
+
+/* 🔥 LOGO */
+.logo40 {
+  font-size: 120px;
+  font-weight: 800;
+  color: #00ffae;
+
+  text-shadow:
+    0 0 20px #00ffae,
+    0 0 40px #00ffae,
+    0 0 80px #00ffae;
+}
+
+/* TEXTO */
+.subtitle {
+  color: #fdfdfd;
+  margin-bottom: 25px;
+}
+
+/* 🔥 CARD TIPO VIDRIO */
+.card {
+  background: rgba(48, 216, 160, 0.75);
+  backdrop-filter: blur(8px);
+
+  padding: 20px;
+  border-radius: 15px;
+
+  width: 300px;
+  margin: auto;
+
+  border: 1px solid #00ffae44;
+
+  box-shadow:
+    0 0 20px #00ffae44;
+}
+
+/* INPUT */
+.input-box {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  background: #001a16;
+  padding: 12px;
+  border-radius: 10px;
+  margin-bottom: 10px;
+
+  border: 1px solid #00ffae33;
+}
+
+.input-box input {
+  background: none;
+  border: none;
+  outline: none;
+  color: #00ffae;
+  width: 100%;
+}
+
+/* BOTÓN PRINCIPAL */
+.btn {
+  width: 100%;
+  padding: 14px;
+
+  background: linear-gradient(180deg, #00ffae, #00aa70);
+  border: none;
+  border-radius: 10px;
+
+  color: black;
+  font-weight: bold;
+
+  box-shadow:
+    0 0 15px #00ffae,
+    0 0 25px #00ffae;
+
+  cursor: pointer;
+}
+
+/* BOTÓN SECUNDARIO */
+.btn-sec {
+  background: none;
+  border: none;
+  color: #9ca3af;
+  margin-top: 10px;
+}
+
+.login-container {
+  height: 100vh;
+  width: 100%;
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  position: relative;
+}
+

@@ -1,0 +1,111 @@
+/* CONTENEDOR */
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 10px 16px;
+
+  background: #e5e7eb; /* gris claro */
+}
+
+/* IZQUIERDA */
+.left {
+  display: flex;
+  align-items: center;
+}
+
+/* BOTÓN PRINCIPAL (VERDE) */
+.main-btn {
+  width: 64px;
+  height: 64px;
+
+  border-radius: 18px;
+
+  border: none;
+
+  font-size: 28px;
+
+  color: white;
+
+  background: linear-gradient(145deg, #22c55e, #16a34a);
+
+  box-shadow:
+    0 10px 20px rgba(34,197,94,0.4);
+
+  cursor: pointer;
+}
+
+/* CENTRO */
+.center {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+/* ICONOS */
+.icon-btn {
+  background: none;
+  border: none;
+
+  font-size: 26px;
+  color: #6b7280;
+
+  cursor: pointer;
+}
+
+/* NOTIFICACIÓN */
+.notification {
+  position: relative;
+}
+
+.dot {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+
+  width: 10px;
+  height: 10px;
+
+  background: red;
+  border-radius: 50%;
+}
+
+/* DERECHA */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+/* DIVISOR */
+.divider {
+  width: 1px;
+  height: 40px;
+  background: #d1d5db;
+}
+
+/* PERFIL */
+.profile img {
+  width: 48px;
+  height: 48px;
+
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* MENÚ */
+.menu-btn {
+  width: 56px;
+  height: 56px;
+
+  border-radius: 16px;
+
+  border: none;
+
+  font-size: 22px;
+
+  background: #e5e7eb;
+
+  cursor: pointer;
+}

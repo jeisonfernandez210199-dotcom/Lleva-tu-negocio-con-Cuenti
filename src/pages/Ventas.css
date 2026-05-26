@@ -1,0 +1,1247 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.ventas-ref-layout {
+  width: 100%;
+  max-width: 100%;
+  min-height: 100vh;
+  padding: 10px 10px 120px;
+  color: #f5f5f5;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top center, rgba(45, 120, 70, 0.14), transparent 26%),
+    linear-gradient(180deg, #04070c 0%, #081019 44%, #0a1017 100%);
+}
+
+.ventas-ref-mode {
+  font-size: 0.84rem;
+  opacity: 0.78;
+  margin-bottom: 10px;
+  padding-left: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  font-weight: 700;
+}
+
+.ventas-ref-switcher {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 6px;
+  margin-bottom: 12px;
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(150, 155, 162, 0.12), rgba(29, 34, 42, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 18px rgba(0, 0, 0, 0.18);
+}
+
+.ventas-ref-switch {
+  min-height: 42px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(145, 149, 156, 0.08), rgba(36, 41, 48, 0.96));
+  color: rgba(245, 245, 245, 0.84);
+  font-size: 0.88rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.ventas-ref-switch.active {
+  color: #eaf8e4;
+  background:
+    linear-gradient(180deg, rgba(133, 201, 118, 0.24), rgba(59, 97, 54, 0.94));
+  border-color: rgba(163, 221, 150, 0.26);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.10),
+    0 0 16px rgba(109, 182, 94, 0.10);
+}
+
+.ventas-ref-search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 42px;
+  width: 100%;
+  padding: 0 14px;
+  border-radius: 18px;
+  margin-bottom: 12px;
+  background:
+    linear-gradient(180deg, rgba(145, 149, 156, 0.14), rgba(31, 36, 44, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 8px 18px rgba(0, 0, 0, 0.20);
+}
+
+.ventas-ref-search-icon {
+  font-size: 1rem;
+  opacity: 0.75;
+}
+
+.ventas-ref-search input {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  outline: none;
+  color: #fff;
+  font-size: 0.95rem;
+}
+
+.ventas-ref-search input::placeholder {
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.ventas-ref-top,
+.ventas-ref-bottom,
+.ventas-ref-deudas-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(195px, 0.72fr);
+  gap: 10px;
+  align-items: start;
+}
+
+.ventas-ref-top {
+  margin-bottom: 10px;
+}
+
+.vr-right-stack {
+  display: grid;
+  gap: 10px;
+  min-width: 0;
+}
+
+.vr-card {
+  min-width: 0;
+  border-radius: 18px;
+  padding: 10px;
+  background:
+    linear-gradient(180deg, rgba(120, 125, 134, 0.14), rgba(24, 29, 36, 0.96) 20%, rgba(10, 15, 22, 0.98) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 8px 18px rgba(0, 0, 0, 0.24);
+  overflow: hidden;
+}
+
+.vr-card h3 {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.1;
+  font-weight: 800;
+}
+
+.vr-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.vr-ticket-code,
+.vr-scan-tag {
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.70);
+  white-space: nowrap;
+}
+
+/* =========================================================
+   VENTA ACTUAL
+========================================================= */
+.vr-ticket-card {
+  padding: 0;
+  min-height: 620px;
+  border-radius: 20px;
+  overflow: hidden;
+  border: 1px solid rgba(161, 185, 162, 0.18);
+  background:
+    radial-gradient(circle at center top, rgba(255, 255, 255, 0.05), transparent 28%),
+    linear-gradient(180deg, rgba(90, 95, 104, 0.28) 0%, rgba(28, 33, 40, 0.96) 18%, rgba(12, 17, 24, 0.98) 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.04),
+    0 10px 24px rgba(0, 0, 0, 0.28);
+  display: flex;
+  flex-direction: column;
+}
+
+.vr-ticket-topbar {
+  padding: 14px 16px 12px;
+  background:
+    linear-gradient(180deg, rgba(158, 162, 169, 0.20), rgba(68, 73, 81, 0.92));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.22);
+}
+
+.vr-ticket-topbar h3 {
+  font-size: 1rem;
+  font-weight: 800;
+  color: #f3f3f3;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.55);
+}
+
+.vr-ticket-head {
+  display: grid;
+  grid-template-columns: minmax(0, 2.25fr) 66px 46px 74px 34px;
+  gap: 8px;
+  align-items: center;
+  padding: 10px 12px;
+  background:
+    linear-gradient(180deg, rgba(21, 25, 31, 0.96), rgba(32, 36, 43, 0.92));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  font-size: 0.70rem;
+  font-weight: 700;
+  color: rgba(245, 245, 245, 0.88);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.50);
+}
+
+.vr-col-producto {
+  text-align: left;
+}
+
+.vr-col-precio,
+.vr-col-cantidad,
+.vr-col-total {
+  text-align: center;
+}
+
+.vr-head-actions {
+  display: block;
+}
+
+.vr-ticket-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  overflow-y: auto;
+  position: relative;
+  background:
+    linear-gradient(180deg, rgba(18, 20, 25, 0.12), rgba(18, 20, 25, 0.26)),
+    repeating-linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.016) 0px,
+      rgba(255, 255, 255, 0.016) 1px,
+      transparent 1px,
+      transparent 58px
+    ),
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.016) 0px,
+      rgba(255, 255, 255, 0.016) 2px,
+      transparent 2px,
+      transparent 44px
+    );
+}
+
+.vr-empty-ticket {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 18px;
+  color: rgba(255, 255, 255, 0.72);
+  font-size: 0.92rem;
+}
+
+.vr-ticket-row {
+  display: grid;
+  grid-template-columns: minmax(0, 2.25fr) 66px 46px 74px 34px;
+  gap: 8px;
+  align-items: center;
+  padding: 12px 12px;
+  min-height: 64px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(0, 0, 0, 0.12));
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.vr-ticket-row:nth-child(odd) {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.025), rgba(0, 0, 0, 0.08));
+}
+
+.vr-producto {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.vr-producto-nombre {
+  display: block;
+  width: 100%;
+  line-height: 1.08;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #f2f2f2;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: break-word;
+  hyphens: none;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.55);
+}
+
+.vr-precio,
+.vr-total {
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  color: #efefef;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.55);
+}
+
+.vr-cantidad-texto {
+  font-size: 0.84rem;
+  font-weight: 800;
+  text-align: center;
+  white-space: nowrap;
+  color: rgba(245, 245, 245, 0.92);
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.55);
+}
+
+.vr-action-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  align-items: stretch;
+}
+
+.vr-qty-btn {
+  width: 100%;
+  min-height: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 0.92rem;
+  font-weight: 900;
+  line-height: 1;
+  color: #ffffff;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.18), rgba(90, 90, 90, 0.18)),
+    linear-gradient(180deg, rgba(108, 108, 108, 0.82), rgba(66, 66, 66, 0.96));
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    0 2px 6px rgba(0, 0, 0, 0.28);
+}
+
+.vr-ticket-filler {
+  flex: 1;
+  min-height: 90px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.012), rgba(255, 255, 255, 0)),
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 46px,
+      rgba(255, 255, 255, 0.014) 46px 47px
+    ),
+    repeating-linear-gradient(
+      115deg,
+      rgba(255, 255, 255, 0.016) 0px,
+      rgba(255, 255, 255, 0.016) 2px,
+      transparent 2px,
+      transparent 54px
+    );
+}
+
+/* ===== RESUMEN ===== */
+.vr-summary-card,
+.vr-debts-summary-card,
+.vr-debt-help-card {
+  padding: 10px;
+}
+
+.vr-summary-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 0.80rem;
+}
+
+.vr-summary-line span {
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.vr-big-total {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  display: grid;
+  gap: 4px;
+}
+
+.vr-big-total span {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.vr-big-total strong {
+  font-size: 1.45rem;
+  line-height: 1;
+  letter-spacing: -0.4px;
+}
+
+/* ===== MÉTODO DE PAGO ===== */
+.vr-payment-card {
+  padding: 10px;
+}
+
+.vr-payment-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 10px;
+  margin-bottom: 10px;
+}
+
+.vr-pay-btn {
+  min-width: 0;
+  min-height: 58px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(145, 149, 156, 0.08), rgba(36, 41, 48, 0.96));
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 4px;
+}
+
+.vr-pay-btn span {
+  font-size: 0.96rem;
+}
+
+.vr-pay-btn small {
+  font-size: 0.62rem;
+  line-height: 1;
+}
+
+.vr-pay-btn.active {
+  background:
+    linear-gradient(180deg, rgba(133, 201, 118, 0.22), rgba(59, 97, 54, 0.94));
+  border-color: rgba(163, 221, 150, 0.26);
+  box-shadow: 0 0 16px rgba(109, 182, 94, 0.12);
+}
+
+.vr-main-pay-btn {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  font-weight: 900;
+  padding: 10px 8px;
+  background: linear-gradient(180deg, #83d06f 0%, #5ea451 100%);
+  color: #10200d;
+  box-shadow: 0 8px 18px rgba(79, 143, 72, 0.28);
+}
+
+.vr-main-pay-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ===== CLIENTE ===== */
+.vr-client-card {
+  padding: 10px;
+}
+
+.vr-client-action {
+  width: 100%;
+  min-height: 48px;
+  border: none;
+  border-radius: 14px;
+  cursor: pointer;
+  padding: 10px 12px;
+  font-weight: 700;
+  background:
+    linear-gradient(180deg, rgba(145, 149, 156, 0.10), rgba(36, 41, 48, 0.96));
+  color: #fff;
+  text-align: center;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== OBSERVACIONES ===== */
+.vr-notes-card {
+  padding: 10px;
+}
+
+.vr-notes-input {
+  width: 100%;
+  min-height: 84px;
+  resize: none;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(30, 35, 42, 0.92));
+  color: #fff;
+  padding: 10px;
+  outline: none;
+  margin-top: 10px;
+}
+
+.vr-notes-input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+/* ===== PRODUCTOS ===== */
+.vr-products-card {
+  min-height: 205px;
+}
+
+.vr-products-grid {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 7px;
+}
+
+.vr-products-empty {
+  grid-column: 1 / -1;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.70);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 12px;
+  font-size: 0.85rem;
+  padding: 12px;
+}
+
+.vr-product-tile {
+  min-width: 0;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(145, 149, 156, 0.08), rgba(33, 38, 45, 0.96));
+  color: #fff;
+  padding: 6px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.vr-product-thumb {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 10px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.04));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.vr-product-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.vr-product-thumb span {
+  font-size: 0.88rem;
+}
+
+.vr-product-info {
+  display: grid;
+  gap: 2px;
+}
+
+.vr-product-info strong {
+  font-size: 0.60rem;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.vr-product-info small {
+  font-size: 0.66rem;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+/* ===== CATEGORÍAS ===== */
+.vr-categories-card {
+  min-height: 205px;
+}
+
+.vr-categories-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  margin-top: 10px;
+}
+
+.vr-category-btn {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 12px;
+  background:
+    linear-gradient(180deg, rgba(145, 149, 156, 0.08), rgba(33, 38, 45, 0.96));
+  color: #fff;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 4px;
+}
+
+.vr-category-btn span {
+  font-size: 0.96rem;
+}
+
+.vr-category-btn small {
+  font-size: 0.58rem;
+  line-height: 1;
+  text-align: center;
+}
+
+.vr-category-btn.active {
+  background:
+    linear-gradient(180deg, rgba(133, 201, 118, 0.20), rgba(59, 97, 54, 0.92));
+  border-color: rgba(163, 221, 150, 0.24);
+}
+
+.vr-mode-pill {
+  width: 190px;
+  height: 32px;
+  margin: 12px auto 0;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(180deg, rgba(145, 149, 156, 0.10), rgba(33, 38, 45, 0.94));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.80rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+}
+
+/* ===== CLIENTES CON DEUDAS ===== */
+.vr-debts-card {
+  min-height: 480px;
+}
+
+.vr-debts-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));
+  border: 1px solid rgba(255,255,255,0.06);
+}
+
+.vr-debts-toolbar-info {
+  display: grid;
+  gap: 2px;
+}
+
+.vr-debts-toolbar-info span {
+  font-size: 0.74rem;
+  color: rgba(255,255,255,0.70);
+}
+
+.vr-debts-toolbar-info strong {
+  font-size: 1.05rem;
+  line-height: 1;
+  color: #f3f3f3;
+}
+
+.vr-mass-wa-btn {
+  min-height: 42px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 900;
+  color: #0f220f;
+  background: linear-gradient(180deg, #8fe884 0%, #58b74f 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.20),
+    0 8px 18px rgba(79, 143, 72, 0.24);
+}
+
+.vr-debts-list {
+  display: grid;
+  gap: 10px;
+}
+
+.vr-debts-empty {
+  min-height: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.70);
+  background: rgba(255, 255, 255, 0.03);
+  border-radius: 14px;
+  padding: 16px;
+}
+
+.vr-debt-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) auto;
+  gap: 12px 16px;
+  align-items: center;
+  padding: 15px;
+  border-radius: 18px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(0, 0, 0, 0.10));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.04),
+    0 6px 14px rgba(0,0,0,0.16);
+}
+
+.vr-debt-main {
+  min-width: 0;
+}
+
+.vr-debt-name {
+  font-size: 1rem;
+  font-weight: 900;
+  color: #f3f3f3;
+  line-height: 1.1;
+}
+
+.vr-debt-meta {
+  margin-top: 5px;
+  font-size: 0.80rem;
+  color: rgba(255, 255, 255, 0.68);
+  overflow-wrap: anywhere;
+}
+
+.vr-debt-side {
+  display: grid;
+  justify-items: end;
+  gap: 4px;
+}
+
+.vr-debt-count {
+  font-size: 0.76rem;
+  color: rgba(255, 255, 255, 0.70);
+}
+
+.vr-debt-total {
+  font-size: 1.18rem;
+  font-weight: 900;
+  color: #9fe58e;
+  text-shadow: 0 0 12px rgba(118, 198, 116, 0.12);
+}
+
+.vr-debt-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vr-debt-btn {
+  min-height: 40px;
+  padding: 0 14px;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 800;
+  color: #10200d;
+  background: linear-gradient(180deg, #83d06f 0%, #5ea451 100%);
+}
+
+.vr-debt-btn.ghost {
+  color: #f3f3f3;
+  background:
+    linear-gradient(180deg, rgba(145, 149, 156, 0.12), rgba(36, 41, 48, 0.96));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.vr-debt-btn.wa {
+  color: #efffef;
+  background: linear-gradient(180deg, #34d466 0%, #179848 100%);
+}
+
+.vr-debt-btn.disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.vr-debt-detail-modal {
+  max-width: 620px;
+}
+
+.vr-debt-detail-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.vr-debt-detail-header h3 {
+  margin: 0;
+}
+
+.vr-debt-detail-meta {
+  margin-top: 4px;
+  color: rgba(255,255,255,0.68);
+  font-size: 0.84rem;
+}
+
+.vr-debt-detail-total {
+  font-size: 1.3rem;
+  font-weight: 900;
+  color: #9fe58e;
+  white-space: nowrap;
+}
+
+.vr-debt-detail-list {
+  display: grid;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vr-debt-detail-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.04), rgba(0,0,0,0.10));
+}
+
+.vr-debt-detail-row-left {
+  display: grid;
+  gap: 3px;
+}
+
+.vr-debt-detail-row-left strong {
+  font-size: 0.92rem;
+}
+
+.vr-debt-detail-row-left small {
+  color: rgba(255,255,255,0.68);
+  font-size: 0.76rem;
+}
+
+.vr-debt-detail-row-right {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+}
+
+.vr-debt-detail-row-right span {
+  color: rgba(255,255,255,0.68);
+  font-size: 0.72rem;
+}
+
+.vr-debt-detail-row-right strong {
+  font-size: 0.96rem;
+}
+
+.vr-debt-detail-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ===== MASIVO SECUENCIAL ===== */
+.vr-mass-modal {
+  max-width: 560px;
+}
+
+.vr-mass-progress-wrap {
+  margin: 12px 0 14px;
+}
+
+.vr-mass-progress-labels {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.vr-mass-progress-labels span {
+  color: rgba(255,255,255,0.74);
+  font-size: 0.82rem;
+}
+
+.vr-mass-progress-labels strong {
+  font-size: 0.90rem;
+}
+
+.vr-mass-progress {
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  overflow: hidden;
+  background:
+    linear-gradient(180deg, rgba(222, 226, 222, 0.22), rgba(55, 61, 67, 0.96));
+  border: 1px solid rgba(204, 216, 205, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.vr-mass-progress-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background:
+    linear-gradient(90deg, #34d466 0%, #8fe884 45%, #179848 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255,255,255,0.18),
+    0 0 10px rgba(52, 212, 102, 0.18);
+}
+
+.vr-mass-current {
+  display: grid;
+  gap: 6px;
+  padding: 14px;
+  border-radius: 16px;
+  margin-bottom: 14px;
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.04), rgba(0,0,0,0.10));
+}
+
+.vr-mass-current-tag {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #8fe78d;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.vr-mass-current strong {
+  font-size: 1rem;
+}
+
+.vr-mass-current small {
+  color: rgba(255,255,255,0.68);
+  font-size: 0.82rem;
+}
+
+.vr-mass-current-total {
+  margin-top: 2px;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #f3f3f3;
+}
+
+.vr-mass-finished {
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 14px;
+  border-radius: 16px;
+  margin-bottom: 14px;
+  color: rgba(255,255,255,0.84);
+  background:
+    linear-gradient(180deg, rgba(255,255,255,0.04), rgba(0,0,0,0.10));
+}
+
+.vr-mass-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  z-index: 999;
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 520px;
+  max-height: 82vh;
+  overflow-y: auto;
+  padding: 16px;
+  border-radius: 20px 20px 0 0;
+  background: #20252d;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+}
+
+.modal-card h3 {
+  margin: 0 0 12px 0;
+}
+
+.modal-input {
+  width: 100%;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  color: #fff;
+  outline: none;
+  padding: 0 14px;
+}
+
+.modal-input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.modal-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 12px 0 14px;
+}
+
+.modal-item {
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+  text-align: left;
+  padding: 12px 14px;
+  cursor: pointer;
+}
+
+.modal-item.muted {
+  cursor: default;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.modal-close-btn {
+  min-height: 46px;
+  border: none;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.10);
+  color: #fff;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 0 16px;
+  margin-top: 8px;
+}
+
+.modal-card .modal-close-btn {
+  width: 100%;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 900px) {
+  .ventas-ref-top,
+  .ventas-ref-bottom,
+  .ventas-ref-deudas-grid {
+    grid-template-columns: minmax(0, 1.9fr) minmax(170px, 0.70fr);
+    gap: 8px;
+  }
+}
+
+@media (max-width: 650px) {
+  .ventas-ref-layout {
+    padding: 8px 8px 118px;
+  }
+
+  .ventas-ref-top,
+  .ventas-ref-bottom,
+  .ventas-ref-deudas-grid {
+    grid-template-columns: minmax(0, 1.85fr) minmax(145px, 0.68fr);
+    gap: 7px;
+  }
+
+  .vr-card {
+    border-radius: 16px;
+  }
+
+  .vr-ticket-head,
+  .vr-ticket-row {
+    grid-template-columns: minmax(0, 2.35fr) 52px 36px 58px 28px;
+    gap: 6px;
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+
+  .vr-ticket-head {
+    font-size: 0.58rem;
+  }
+
+  .vr-producto-nombre {
+    font-size: 0.78rem;
+    line-height: 1.08;
+  }
+
+  .vr-precio,
+  .vr-total,
+  .vr-cantidad-texto {
+    font-size: 0.70rem;
+  }
+
+  .vr-qty-btn {
+    min-height: 22px;
+    font-size: 0.82rem;
+  }
+
+  .vr-products-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .vr-big-total strong {
+    font-size: 1.28rem;
+  }
+
+  .vr-pay-btn {
+    min-height: 54px;
+  }
+
+  .vr-pay-btn small {
+    font-size: 0.58rem;
+  }
+
+  .vr-debts-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .vr-mass-wa-btn {
+    width: 100%;
+  }
+
+  .vr-debt-item {
+    grid-template-columns: 1fr;
+  }
+
+  .vr-debt-side {
+    justify-items: start;
+  }
+
+  .vr-debt-actions {
+    grid-column: auto;
+  }
+
+  .vr-debt-detail-header,
+  .vr-debt-detail-row,
+  .vr-debt-detail-actions,
+  .vr-mass-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .vr-debt-detail-row-right {
+    justify-items: start;
+  }
+}
+
+@media (max-width: 390px) {
+  .ventas-ref-top,
+  .ventas-ref-bottom,
+  .ventas-ref-deudas-grid {
+    grid-template-columns: minmax(0, 1.78fr) minmax(132px, 0.66fr);
+    gap: 6px;
+  }
+
+  .vr-ticket-head,
+  .vr-ticket-row {
+    grid-template-columns: minmax(0, 2.45fr) 48px 34px 52px 26px;
+    gap: 5px;
+    padding-left: 7px;
+    padding-right: 7px;
+  }
+
+  .vr-ticket-head {
+    font-size: 0.54rem;
+  }
+
+  .vr-producto-nombre {
+    font-size: 0.72rem;
+  }
+
+  .vr-precio,
+  .vr-total,
+  .vr-cantidad-texto {
+    font-size: 0.66rem;
+  }
+
+  .vr-products-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .vr-product-info strong {
+    font-size: 0.56rem;
+  }
+
+  .vr-product-info small {
+    font-size: 0.60rem;
+  }
+
+  .vr-category-btn small {
+    font-size: 0.54rem;
+  }
+
+  .ventas-ref-switch {
+    font-size: 0.76rem;
+    min-height: 40px;
+    padding: 0 6px;
+  }
+
+  .vr-debt-name {
+    font-size: 0.90rem;
+  }
+
+  .vr-debt-total {
+    font-size: 1rem;
+  }
+
+  .vr-debt-btn,
+  .modal-close-btn {
+    width: 100%;
+  }
+
+  .vr-mode-pill {
+    width: 170px;
+    font-size: 0.74rem;
+  }
+}

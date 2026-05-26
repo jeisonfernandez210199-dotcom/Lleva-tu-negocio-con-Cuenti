@@ -1,0 +1,156 @@
+body {
+  margin: 0;
+}
+
+/* ===== BASE ===== */
+.dash {
+  min-height: 100vh;
+  padding: 12px;
+  padding-bottom: 120px;
+  background: #05080c;
+  color: white;
+}
+
+/* ===== CARDS ===== */
+.card {
+  background: #12181f;
+  border-radius: 20px;
+  padding: 12px;
+}
+
+/* ========================= */
+/* 🔥 LAYOUT CORRECTO 🔥 */
+/* ========================= */
+
+/* TOP → 2 columnas */
+.dash-top {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+/* PANEL → ocupa todo */
+.panel {
+  margin-top: 12px;
+  grid-column: 1 / -1;
+}
+
+/* BOTTOM → 2 columnas */
+.dash-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-top: 12px;
+}
+
+/* ===== BARRAS ===== */
+.bars {
+  display: flex;
+  gap: 4px;
+  align-items: flex-end;
+  height: 60px;
+}
+
+.bars span {
+  width: 6px;
+  background: #5cff8d;
+}
+
+/* ===== DONUT ===== */
+.donut {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: conic-gradient(#5cff8d 40%, #333 40%);
+}
+
+/* ===== PANEL FILAS (YA PERFECTAS ✅) ===== */
+.row {
+  display: grid;
+  grid-template-columns: 28px 1fr auto auto auto;
+  align-items: center;
+  gap: 6px;
+
+  padding: 10px;
+  margin-top: 10px;
+
+  border-radius: 16px;
+  background: rgba(255,255,255,0.05);
+}
+
+.img {
+  font-size: 16px;
+}
+
+.name {
+  font-size: 14px;
+}
+
+.stock {
+  font-size: 12px;
+}
+
+.ok {
+  color: #5cff8d;
+}
+
+.alert {
+  color: red;
+}
+
+.btn {
+  border: none;
+  border-radius: 10px;
+  padding: 6px 8px;
+  font-size: 11px;
+  background: linear-gradient(#6cff9c,#2a9e62);
+}
+
+/* ===== MINI GRID ===== */
+.mini {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 6px;
+}
+
+.mini div {
+  height: 40px;
+  background: #1f262c;
+  border-radius: 10px;
+}
+
+/* ===== NAVBAR ===== */
+.dock {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-around;
+  padding: 10px;
+  background: #0c1015;
+}
+
+.fab {
+  background: #5cff8d;
+  padding: 10px;
+  border-radius: 50%;
+}
+
+.active {
+  color: #5cff8d;
+}
+
+/* ========================= */
+/* 📱 MOBILE */
+@media (max-width: 480px) {
+
+  /* 👇 se mantienen en dos columnas como quieres */
+  .dash-top {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dash-bottom {
+    grid-template-columns: 1fr 1fr;
+  }
+
+}
